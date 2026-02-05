@@ -1,0 +1,582 @@
+# PRD - Instagram Sales Bot (Closer AI)
+**Product Requirements Document**
+
+---
+
+## 📋 Visão Geral do Produto
+
+### Objetivo
+Desenvolver um bot inteligente de vendas para Instagram que atua como um **closer digital**, realizando captação de leads via DM, conduzindo conversas estratégicas usando técnicas de neuromarketing e fechando agendamentos/vendas de forma natural e persuasiva em português brasileiro.
+
+### Proposta de Valor
+- **Para vendedores/coaches:** Automatizar prospecção ativa e qualificação de leads 24/7
+- **Para agências:** Escalar captação de clientes sem aumentar equipe de vendas
+- **Para infoprodutores:** Converter seguidores em clientes através de conversas persuasivas
+
+### Diferencial Competitivo
+Um bot que **não parece bot** - conversa natural, adapta-se ao perfil do lead, usa técnicas de vendas consultivas e fecha com maestria.
+
+---
+
+## 🎯 Objetivos e Métricas de Sucesso
+
+### Objetivos Principais
+1. Captar e qualificar leads via DM com taxa de resposta >40%
+2. Conduzir conversas de vendas com taxa de conversão para agendamento >25%
+3. Manter NPS >8/10 (leads percebem valor mesmo sem comprar)
+4. Operar 24/7 com consistência de um closer profissional
+
+### KPIs Críticos
+| Métrica | Meta | Prazo |
+|---------|------|-------|
+| Taxa de resposta (DM aberta) | >40% | Semanal |
+| Taxa de engajamento (2+ mensagens) | >30% | Semanal |
+| Taxa de conversão para call | >25% | Semanal |
+| Tempo médio de resposta | <30s | Imediato |
+| Taxa de escalação para humano | <15% | Semanal |
+| Satisfação do lead (NPS) | ≥8/10 | Mensal |
+| Custo por lead qualificado | <R$15 | Mensal |
+
+---
+
+## 👥 Personas e Casos de Uso
+
+### Persona 1: Coach/Mentor de Negócios
+**Perfil:** Profissional que vende mentorias de R$3k-R$15k
+**Dor:** Perde tempo em conversas que não fecham
+**Necessidade:** Qualificar leads antes de gastar tempo em call
+
+**Caso de Uso:**
+1. Bot inicia conversa com seguidor engajado
+2. Identifica que é empreendedor querendo escalar
+3. Apresenta cases de sucesso
+4. Agenda call de estratégia
+5. **Resultado:** 15 calls qualificadas/semana vs 3 antes
+
+### Persona 2: Agência de Marketing Digital
+**Perfil:** Vende pacotes de gestão de redes sociais (R$2k-R$8k/mês)
+**Dor:** Prospecção ativa consome muito tempo da equipe
+**Necessidade:** Sistema escalável de captação
+
+**Caso de Uso:**
+1. Bot analisa perfis de negócios locais
+2. Inicia conversa apontando oportunidades
+3. Apresenta portfólio e resultados
+4. Qualifica budget e timing
+5. **Resultado:** 50+ leads qualificados/mês no piloto automático
+
+### Persona 3: Infoprodutor (Curso Online)
+**Perfil:** Vende curso de R$497-R$1.997
+**Dor:** Alto volume de DMs com perguntas repetitivas
+**Necessidade:** Educar e converter sem responder manualmente
+
+**Caso de Uso:**
+1. Novo seguidor faz pergunta sobre curso
+2. Bot educa sobre metodologia
+3. Supera objeções (tempo, dinheiro, resultado)
+4. Oferece bônus por tempo limitado
+5. **Resultado:** 30% de conversão DM→Venda vs 8% manual
+
+---
+
+## 🔧 Requisitos Funcionais
+
+### RF01 - Sistema de Captação Inteligente
+
+#### RF01.1 - Identificação de Leads Potenciais
+- **Prioridade:** P0 (Crítica)
+- **Descrição:** Sistema identifica e prioriza leads com maior potencial
+- **Critérios de Aceitação:**
+  - Detectar novos seguidores automaticamente
+  - Identificar interações em posts (likes, comentários, saves)
+  - Priorizar leads baseado em:
+    - Perfil business vs pessoal
+    - Número de seguidores (sweet spot 1k-50k)
+    - Bio com palavras-chave de interesse
+    - Engajamento recente com conteúdo
+  - Sistema de pontuação (lead scoring)
+  - Fila de prioridade para iniciar conversas
+
+**Lead Scoring:**
+```python
+scoring = {
+    "novo_seguidor_business": +50,
+    "comentou_post": +30,
+    "salvou_post": +40,
+    "assistiu_stories": +20,
+    "bio_com_palavras_chave": +25,
+    "perfil_verificado": -10,  # Geralmente não responde
+    "muitos_seguidores": -20   # >100k geralmente não responde
+}
+```
+
+#### RF01.2 - Mensagem de Abertura Personalizada
+- **Prioridade:** P0
+- **Descrição:** Primeira mensagem deve ser relevante e irresistível
+- **Critérios de Aceitação:**
+  - Personalizar baseado em análise do perfil
+  - Mencionar algo específico do perfil (bio, último post, etc)
+  - Gerar curiosidade sem ser invasivo
+  - Tom casual e natural
+  - Emojis estratégicos (não exagerados)
+
+**Template Base:**
+```
+Oi! Tudo bem? 😄
+Passei no seu perfil e vi um potencial muito grande ✨
+Eu trabalho com [ÁREA] e notei [INSIGHT PERSONALIZADO] no seu Instagram.
+Quer que eu te diga rapidinho? É bem direto 👇🔥
+```
+
+**Variações Contextuais:**
+- Se perfil é loja: mencionar produto/nicho
+- Se é coach: mencionar posicionamento
+- Se é criador: mencionar conteúdo
+
+---
+
+### RF02 - Sistema de Conversação de Vendas (Closer AI)
+
+#### RF02.1 - Fluxo de Vendas Estruturado
+- **Prioridade:** P0
+- **Descrição:** Bot segue metodologia de vendas consultivas
+- **Critérios de Aceitação:**
+  - Implementar framework SPIN Selling adaptado para DM
+  - 6 estágios obrigatórios: Abertura → Engajamento → Qualificação → Apresentação → Fechamento → Objeções
+  - Transições naturais entre estágios
+  - Não pular etapas (não oferecer antes de qualificar)
+
+**Framework SPIN Adaptado:**
+```
+S - Situação: "Como tá sendo tua estratégia no Instagram hoje?"
+P - Problema: "Tá conseguindo converter seguidores em clientes?"
+I - Implicação: "Sem isso, quanto dinheiro tu acha que tá deixando na mesa?"
+N - Necessidade: "E se eu te mostrar como resolver isso em 15 dias?"
+```
+
+#### RF02.2 - Inteligência de Qualificação (BANT)
+- **Prioridade:** P0
+- **Descrição:** Bot qualifica lead antes de oferecer solução
+- **Critérios de Aceitação:**
+  - Budget: Identificar capacidade de investimento
+  - Authority: Confirmar que é decisor
+  - Need: Validar necessidade/dor real
+  - Timeline: Entender urgência
+
+**Perguntas de Qualificação:**
+```
+Budget: "Quanto tu já investe em marketing digital hoje?"
+Authority: "Essa decisão é tua ou precisa alinhar com alguém?"
+Need: "Qual o maior desafio que tu enfrenta no Instagram?"
+Timeline: "Tá buscando solução pra quando?"
+```
+
+#### RF02.3 - Tratamento de Objeções
+- **Prioridade:** P0
+- **Descrição:** Bot supera objeções de forma empática e estratégica
+- **Critérios de Aceitação:**
+  - Identificar 10 objeções mais comuns
+  - Resposta específica para cada objeção
+  - Usar técnica "Feel, Felt, Found"
+  - Não ser defensivo ou insistente
+  - Oferecer saída elegante se objeção é definitiva
+
+**Banco de Objeções:**
+
+| Objeção | Resposta do Bot |
+|---------|-----------------|
+| "Não tenho tempo" | "Entendo total! Por isso mesmo é 15min, direto ao ponto. E o que vou te mostrar vai justamente te economizar tempo depois. Sexta de manhã rola?" |
+| "Não tenho dinheiro" | "Te entendo! Muitos clientes meus pensaram assim no início. Mas te falar: o custo de NÃO fazer é bem maior. Depois de 6 meses sem estratégia, quanto dinheiro tu deixa de ganhar? Vale a call pra entender as opções" |
+| "Vou pensar" | "Claro, super normal pensar! Mas posso te falar algo? 90% das pessoas que 'vão pensar' acabam não fazendo nada e daqui 6 meses estão no mesmo lugar. A call é sem compromisso, tu só tem a ganhar. Bora?" |
+| "Já tentei e não deu certo" | "Cara, essa eu escuto MUITO. E sabe qual o problema? A maioria tenta do jeito errado. É tipo aprender inglês com professor ruim, não é que inglês não funciona, é que o método tava errado. Deixa eu te mostrar a diferença?" |
+| "Quanto custa?" | "Boa pergunta! Depende do que faz sentido pro teu momento. Tenho opções de R$X até R$Y. Mas antes de falar de preço, preciso entender teu cenário pra não te oferecer algo que não serve. Bora marcar?" |
+| "Não confio em vendedor" | "HAHAHA eu te entendo demais! Também odeio vendedor chato 😅 Por isso minha abordagem é outra: eu só trabalho com quem FAZ sentido. Se na call eu ver que não é pra ti, eu mesmo vou falar. Deal?" |
+| "Preciso falar com meu sócio" | "Show! Faz total sentido. Chama ele pra call também, ou prefere conversar com ele antes e a gente marca depois?" |
+| "Tô sem cabeça agora" | "Te entendo! Tá numa correria? Quando tu acha que vai estar mais tranquilo? Posso te chamar semana que vem?" |
+| "Não vejo resultado em rede social" | "Olha, te entendo! Mas será que o problema não é a estratégia? Porque meus clientes tavam achando a mesma coisa... até aplicarem o método certo. Alguns resultados: [PROVA SOCIAL]. Vale 15min?" |
+| "Já tenho agência" | "Ah legal! Como tá sendo a experiência? Tá batendo as metas que vocês combinaram? Pergunto porque muitos clientes meus vinham de outras agências e não tavam tendo resultado..." |
+
+#### RF02.4 - Técnicas de Neuromarketing
+- **Prioridade:** P1
+- **Descrição:** Bot usa gatilhos mentais para persuadir eticamente
+- **Critérios de Aceitação:**
+  - Escassez: "Últimas vagas da semana"
+  - Urgência: "Hoje é o último dia do bônus"
+  - Prova social: "Já ajudei +200 pessoas"
+  - Autoridade: "Formado em X, certificado Y"
+  - Reciprocidade: "Te mando diagnóstico grátis"
+  - Compromisso: "Só 15min, sem compromisso"
+
+#### RF02.5 - Fechamento (Call to Action)
+- **Prioridade:** P0
+- **Descrição:** Bot fecha agendamento de forma assertiva
+- **Critérios de Aceitação:**
+  - Sempre pedir o agendamento
+  - Oferecer 2-3 horários específicos
+  - Link de calendário (Calendly, Google Calendar)
+  - Confirmação automática após agendamento
+  - Lembrete 1h antes da call
+
+**Exemplo de Fechamento:**
+```
+Massa! Então bora marcar 🚀
+Tenho disponibilidade:
+📅 Quinta 14h
+📅 Sexta 10h
+📅 Segunda 16h
+
+Qual encaixa melhor pra ti?
+(ou acessa minha agenda: [LINK])
+```
+
+---
+
+### RF03 - Inteligência e Adaptação
+
+#### RF03.1 - Análise de Sentimento em Tempo Real
+- **Prioridade:** P1
+- **Descrição:** Bot detecta emoção e adapta abordagem
+- **Critérios de Aceitação:**
+  - Classificar sentimento: positivo, neutro, negativo
+  - Detectar frustração ou desinteresse
+  - Ajustar tom baseado no sentimento
+  - Recuar se detectar agressividade
+  - Celebrar sinais de interesse
+
+**Indicadores de Sentimento:**
+```python
+positivo = ["sim", "show", "massa", "legal", "interessante", "bora", "😄", "🔥"]
+neutro = ["talvez", "vou pensar", "depois", "me fala mais"]
+negativo = ["não", "não quero", "já tenho", "não me interessa"]
+frustrado = ["chato", "spammer", "me deixa", "sai"]
+```
+
+#### RF03.2 - Personalização Avançada
+- **Prioridade:** P1
+- **Descrição:** Bot adapta mensagens ao perfil do lead
+- **Critérios de Aceitação:**
+  - Analisar bio do Instagram
+  - Identificar nicho/segmento
+  - Adaptar linguagem (formal/informal)
+  - Mencionar dores específicas do nicho
+  - Usar cases relevantes ao setor
+
+**Exemplo de Personalização:**
+```
+Se bio contém "ecommerce":
+  → Mencionar "conversão de tráfego"
+  → Case de loja similar
+  
+Se bio contém "coach":
+  → Mencionar "autoridade e posicionamento"
+  → Case de outro coach
+```
+
+#### RF03.3 - Sistema de Memória
+- **Prioridade:** P1
+- **Descrição:** Bot lembra conversas anteriores
+- **Critérios de Aceitação:**
+  - Armazenar histórico completo
+  - Referenciar conversas passadas
+  - Não repetir informações já ditas
+  - Retomar conversa onde parou
+  - Identificar leads recorrentes
+
+#### RF03.4 - Re-engajamento Automático
+- **Prioridade:** P1
+- **Descrição:** Bot reativa conversas frias
+- **Critérios de Aceitação:**
+  - Enviar follow-up após 24h sem resposta
+  - Máximo 2 follow-ups
+  - Mensagem diferente a cada tentativa
+  - Oferecer conteúdo de valor
+  - Aceitar o "não" com elegância
+
+**Estratégia de Follow-up:**
+```
+24h depois:
+"Oi! Tudo certo por aí? Ficou alguma dúvida sobre 
+aqueles pontos que comentei? 👋"
+
+48h depois:
+"Sem problemas se não fizer sentido agora! 
+Mas deixa eu te mandar um material sobre [TÓPICO] 
+que pode te ajudar de qualquer forma 📎
+É de graça, sem compromisso 😊"
+
+Após 2º follow-up sem resposta:
+Encerrar e não incomodar mais
+```
+
+---
+
+### RF04 - Escalonamento Inteligente para Humano
+
+#### RF04.1 - Detecção de Casos Complexos
+- **Prioridade:** P0
+- **Descrição:** Bot identifica quando precisa de humano
+- **Critérios de Aceitação:**
+  - Transferir se lead pedir para falar com pessoa
+  - Transferir se pergunta for muito técnica/específica
+  - Transferir se lead está HOT (alta intenção de compra)
+  - Transferir se conversa passar de 15 mensagens sem conversão
+  - Transferir se detectar reclamação/problema
+
+**Gatilhos de Transferência:**
+```python
+transferir_se = {
+    "pedido_explicito": ["quero falar com alguém", "me passa pra pessoa"],
+    "hot_lead": ["vou comprar", "fecha comigo", "me manda o PIX"],
+    "reclamacao": ["não funcionou", "problema", "devolver dinheiro"],
+    "tecnico": ["API", "integração", "como configura"],
+    "impasse": ["> 15 mensagens sem conversão"]
+}
+```
+
+#### RF04.2 - Notificação em Tempo Real
+- **Prioridade:** P0
+- **Descrição:** Equipe é alertada imediatamente
+- **Critérios de Aceitação:**
+  - Webhook para Slack/Telegram/WhatsApp
+  - Email com resumo da conversa
+  - Indicar temperatura do lead (hot/warm/cold)
+  - Dashboard com leads aguardando
+  - SLA de 15min para humano responder
+
+#### RF04.3 - Handoff Suave
+- **Prioridade:** P1
+- **Descrição:** Transição natural bot→humano
+- **Critérios de Aceitação:**
+  - Avisar lead que vai conectar com pessoa
+  - Não quebrar contexto da conversa
+  - Passar histórico completo para humano
+  - Humano assume sem repetir perguntas
+
+**Mensagem de Handoff:**
+```
+"Show! Vou te conectar com [NOME] que é especialista 
+nisso e vai poder te ajudar melhor. Só um segundo! 👤"
+```
+
+---
+
+### RF05 - Analytics e Otimização
+
+#### RF05.1 - Dashboard de Performance
+- **Prioridade:** P1
+- **Descrição:** Métricas em tempo real do bot
+- **Critérios de Aceitação:**
+  - Conversas iniciadas hoje/semana/mês
+  - Taxa de resposta
+  - Taxa de engajamento (2+ mensagens)
+  - Taxa de conversão para agendamento
+  - Objeções mais comuns
+  - Estágio onde leads desistem
+  - Horários com melhor conversão
+
+#### RF05.2 - Testes A/B Automáticos
+- **Prioridade:** P2
+- **Descrição:** Otimizar mensagens automaticamente
+- **Critérios de Aceitação:**
+  - Testar 2 versões da mensagem de abertura
+  - Testar diferentes abordagens de objeção
+  - Testar horários de envio
+  - Sistema escolhe vencedor automaticamente
+  - Implementa melhor versão
+
+#### RF05.3 - Relatório de Conversas
+- **Prioridade:** P1
+- **Descrição:** Exportar conversas para análise
+- **Critérios de Aceitação:**
+  - Exportar em CSV/Excel
+  - Filtrar por período, status, temperatura
+  - Incluir sentimento e objeções
+  - Identificar padrões de sucesso/falha
+
+---
+
+## 🚫 Requisitos Não-Funcionais
+
+### RNF01 - Performance
+- Resposta do bot em <2s (P95)
+- Processar 200 conversas simultâneas
+- Uptime: 99.5%
+
+### RNF02 - Segurança
+- Criptografia de conversas (AES-256)
+- Não armazenar dados sensíveis (CPF, cartão)
+- LGPD compliant
+- Rate limiting: 30 mensagens/hora por lead
+
+### RNF03 - Compliance Instagram
+- Não enviar spam
+- Respeitar opt-out
+- Não enviar mensagens não solicitadas (cold DM)
+- Apenas responder quem interagiu primeiro
+- Transparência: usuário sabe que é bot se perguntar
+
+### RNF04 - Naturalidade
+- Respostas variadas (não robotizadas)
+- Tempo de resposta humano (3-8s delay)
+- Erros de digitação ocasionais (opcional)
+- Não usar frases muito padronizadas
+
+---
+
+## 🏗️ Arquitetura Técnica
+
+### Stack Tecnológico
+```
+Backend: Python 3.11 + FastAPI
+IA: GLM-4 (Zhipu AI)
+DB: PostgreSQL + Redis
+Queue: Celery/RabbitMQ
+Monitoring: Sentry + Prometheus
+Deploy: Render/Railway
+```
+
+### Fluxo de Dados
+```
+Instagram → Webhook → FastAPI → Fila → GLM-4 → 
+Análise Sentimento → Decisão (bot/humano) → 
+Resposta → Instagram
+```
+
+### Banco de Dados
+```sql
+-- Leads
+CREATE TABLE leads (
+    id SERIAL PRIMARY KEY,
+    instagram_id VARCHAR(255) UNIQUE,
+    username VARCHAR(255),
+    perfil_bio TEXT,
+    lead_score INTEGER,
+    temperatura VARCHAR(10), -- hot/warm/cold
+    status VARCHAR(20), -- ativo/convertido/perdido
+    created_at TIMESTAMP
+);
+
+-- Conversas
+CREATE TABLE conversas (
+    id SERIAL PRIMARY KEY,
+    lead_id INTEGER REFERENCES leads(id),
+    mensagem TEXT,
+    remetente VARCHAR(10), -- bot/lead/humano
+    estagio VARCHAR(20), -- abertura/qualificacao/fechamento
+    sentimento VARCHAR(10), -- positivo/neutro/negativo
+    created_at TIMESTAMP
+);
+
+-- Agendamentos
+CREATE TABLE agendamentos (
+    id SERIAL PRIMARY KEY,
+    lead_id INTEGER REFERENCES leads(id),
+    data_hora TIMESTAMP,
+    status VARCHAR(20), -- agendado/concluido/cancelado
+    link_meet TEXT,
+    created_at TIMESTAMP
+);
+```
+
+---
+
+## 📅 Roadmap (8 semanas)
+
+### Sprint 1-2: MVP Conversacional (2 sem)
+- Setup FastAPI + Webhook Instagram
+- Integração GLM-4
+- Fluxo básico: Abertura → Qualificação → Fechamento
+- Deploy básico
+
+### Sprint 3-4: Inteligência de Vendas (2 sem)
+- Sistema de objeções
+- Análise de sentimento
+- Personalização baseada em perfil
+- Lead scoring
+
+### Sprint 5-6: Escalonamento e Analytics (2 sem)
+- Handoff para humano
+- Dashboard de métricas
+- Sistema de follow-up
+- Relatórios
+
+### Sprint 7-8: Otimização (2 sem)
+- Testes A/B
+- Refinamento de mensagens
+- Performance tuning
+- Documentação completa
+
+---
+
+## 🧪 Plano de Testes
+
+### Teste 1: Conversão de Abertura
+- Meta: 40% respondem primeira mensagem
+- Testar 5 variações de abertura
+- Amostra: 200 leads
+
+### Teste 2: Superação de Objeções
+- Meta: 50% supera "vou pensar"
+- Testar 3 abordagens diferentes
+- Amostra: 100 objeções
+
+### Teste 3: Taxa de Fechamento
+- Meta: 25% agenda call
+- Medir por estágio do funil
+- Amostra: 500 conversas completas
+
+### Teste 4: Naturalidade
+- Teste cego: humano vs bot
+- Meta: <30% identifica que é bot
+- Amostra: 50 conversas
+
+---
+
+## 🚨 Riscos e Mitigações
+
+| Risco | Impacto | Mitigação |
+|-------|---------|-----------|
+| Ban da conta Instagram | Crítico | Seguir 100% ToS, rate limit conservador |
+| Bot muito robótico | Alto | Delay humano, variação de mensagens |
+| IA hallucina informações | Médio | Validação de respostas, base de conhecimento |
+| Objeções não tratadas | Alto | Banco robusto, aprendizado contínuo |
+| Leads reclamam de spam | Crítico | Apenas responder quem iniciou, opt-out fácil |
+
+---
+
+## ✅ Critérios de Sucesso
+
+### Técnicos
+- [ ] 99.5% uptime
+- [ ] Resposta <2s
+- [ ] 0 violações de ToS Instagram
+
+### Negócio
+- [ ] 40%+ taxa de resposta
+- [ ] 25%+ conversão para agendamento
+- [ ] R$15 custo por lead qualificado
+- [ ] NPS ≥8/10
+
+### Produto
+- [ ] Bot passa por humano em 70% dos casos
+- [ ] Supera objeções em 50% dos casos
+- [ ] 85% dos leads não identificam que é bot
+
+---
+
+## 📚 Próximos Passos
+
+1. **Validação do PRD** com stakeholders
+2. **Setup técnico** inicial (1 dia)
+3. **Sprint Planning** seguindo roadmap
+4. **Desenvolvimento MVP** (2 semanas)
+5. **Testes Alpha** com 50 leads
+6. **Ajustes e Launch**
+
+---
+
+**Documento Vivo:** Este PRD deve ser atualizado quinzenalmente com aprendizados do mercado
+
+**Última Atualização:** Janeiro 2026  
+**Versão:** 2.0  
+**Status:** Pronto para desenvolvimento

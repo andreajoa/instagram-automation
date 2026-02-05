@@ -1,0 +1,203 @@
+╔══════════════════════════════════════════════════════════════╗
+║     SMART AGENT - GUIA COMPLETO                             ║
+║     Bot Instagram Closer Multi-Usuario                       ║
+╚══════════════════════════════════════════════════════════════╝
+
+📋 RESUMO DO PROJETO
+────────────────────────────────────────────────────────────────
+✅ Bot envia DMs automaticamente
+✅ Suporta multiplos usuarios/perfis
+✅ API REST para integração
+✅ Deploy online 24/7
+✅ Conversas como closer profissional
+
+════════════════════════════════════════════════════════════════
+PARTE 1: TESTE LOCAL (FAZER PRIMEIRO)
+════════════════════════════════════════════════════════════════
+
+1️⃣  INSTALAR DEPENDENCIAS
+────────────────────────────────────────────────────────────────
+Terminal:
+  cd ~/Desktop/instagram-automation
+  pip3 install -r requirements.txt
+
+2️⃣  TESTAR ENVIO PARA @ajoaandre
+────────────────────────────────────────────────────────────────
+Terminal:
+  python3 test_local.py
+
+O que acontece:
+  → Faz login com plannerpremiumultra@gmail.com
+  → Envia mensagem teste para @ajoaandre
+  → Mostra resultado (sucesso/erro)
+
+Mensagem enviada:
+  "Oi! Tudo bem? 😄
+   Passei no seu perfil e vi um potencial muito grande ✨
+   Eu trabalho com posicionamento e neuromarketing, e notei 2 
+   pontos no seu Instagram que podem aumentar seu alcance bem 
+   rápido. Quer que eu te diga rapidinho? É bem direto 👇🔥"
+
+3️⃣  VERIFICAR SE FUNCIONOU
+────────────────────────────────────────────────────────────────
+  ✅ Abra Instagram de @ajoaandre
+  ✅ Verifique DM recebida
+  ✅ Confirme que conversa esta perfeita
+
+════════════════════════════════════════════════════════════════
+PARTE 2: PUSH PARA GITHUB
+════════════════════════════════════════════════════════════════
+
+Depois que testar e confirmar que funciona:
+
+Terminal:
+  cd ~/Desktop/instagram-automation
+  ./push_to_github.sh
+
+Isso vai:
+  → Inicializar git
+  → Adicionar todos arquivos
+  → Fazer commit
+  → Fazer push para https://github.com/andreajoa/Smart-Agent
+
+════════════════════════════════════════════════════════════════
+PARTE 3: DEPLOY ONLINE (RENDER.COM)
+════════════════════════════════════════════════════════════════
+
+1. Acesse: https://render.com
+2. Login/Cadastro
+3. New → Web Service
+4. Connect GitHub repository: andreajoa/Smart-Agent
+5. Configurações:
+   - Name: smart-agent
+   - Environment: Python 3
+   - Build Command: pip install -r requirements.txt
+   - Start Command: uvicorn app:app --host 0.0.0.0 --port 10000
+6. Deploy!
+
+URL final: https://smart-agent-xxxx.onrender.com
+
+════════════════════════════════════════════════════════════════
+PARTE 4: USANDO O BOT ONLINE (API)
+════════════════════════════════════════════════════════════════
+
+🔗 ENDPOINTS DISPONIVEIS:
+
+1. Adicionar Usuario
+   POST https://seu-app.onrender.com/users/add
+   {
+     "instagram_username": "email@gmail.com",
+     "instagram_password": "senha",
+     "first_message": "Sua mensagem personalizada",
+     "messages_per_day": 50
+   }
+
+2. Testar Mensagem
+   POST https://seu-app.onrender.com/test/send
+   {
+     "instagram_username": "email@gmail.com",
+     "instagram_password": "senha",
+     "target_username": "perfil_teste",
+     "message": "Mensagem teste"
+   }
+
+3. Executar Campanhas
+   POST https://seu-app.onrender.com/campaigns/run
+
+4. Listar Usuarios
+   GET https://seu-app.onrender.com/users
+
+════════════════════════════════════════════════════════════════
+PARTE 5: ARQUITETURA MULTI-USUARIO
+════════════════════════════════════════════════════════════════
+
+Como funciona:
+
+1. Cada pessoa adiciona seu perfil via API
+2. Bot armazena credenciais em users.json
+3. Quando executar campanha, bot roda para TODOS usuarios
+4. Cada usuario tem suas próprias configurações:
+   - Mensagem personalizada
+   - Limite de mensagens/dia
+   - Delays entre mensagens
+
+Exemplo de uso:
+
+Usuario 1 (Coach):
+  - Mensagem sobre mentoria
+  - 50 msgs/dia
+  - Busca empreendedores
+
+Usuario 2 (Agencia):
+  - Mensagem sobre marketing
+  - 30 msgs/dia
+  - Busca empresas locais
+
+Usuario 3 (Infoprodutor):
+  - Mensagem sobre curso
+  - 40 msgs/dia
+  - Busca interessados em nicho
+
+════════════════════════════════════════════════════════════════
+ESTRUTURA DE ARQUIVOS
+════════════════════════════════════════════════════════════════
+
+smart_agent.py           → Logica principal do bot
+app.py                   → API FastAPI (para deploy)
+test_local.py            → Teste local rapido
+requirements.txt         → Dependencias Python
+render.yaml              → Config deployment Render
+.env                     → Credenciais (LOCAL APENAS)
+.gitignore               → Arquivos ignorados no git
+README_GITHUB.md         → Documentação GitHub
+push_to_github.sh        → Script push automatico
+
+════════════════════════════════════════════════════════════════
+SEGURANCA E LIMITES
+════════════════════════════════════════════════════════════════
+
+✅ Max 50 mensagens/dia por conta
+✅ Delay 2-5 min entre mensagens
+✅ Sessions salvas para evitar re-login
+✅ Busca apenas perfis brasileiros relevantes
+✅ Simula comportamento humano
+
+⚠️  AVISOS:
+
+❌ API nao-oficial (risco de ban)
+❌ Nao abuse dos limites
+❌ Teste em conta secundaria primeiro
+❌ Instagram pode detectar automação
+
+════════════════════════════════════════════════════════════════
+PROXIMOS PASSOS
+════════════════════════════════════════════════════════════════
+
+1. ✅ Testar localmente com @ajoaandre
+2. ✅ Confirmar que conversa esta perfeita
+3. ✅ Push para GitHub
+4. ✅ Deploy no Render
+5. ✅ Testar API online
+6. ✅ Adicionar usuarios
+7. ✅ Executar campanhas
+8. 🚀 Bot online 24/7!
+
+════════════════════════════════════════════════════════════════
+SUPORTE
+════════════════════════════════════════════════════════════════
+
+Problemas? Verifique:
+1. Credenciais corretas no .env
+2. Instagram nao bloqueou conta
+3. Dependencias instaladas
+4. Python 3.8+ instalado
+
+GitHub: https://github.com/andreajoa/Smart-Agent
+
+════════════════════════════════════════════════════════════════
+
+✅ TUDO PRONTO PARA TESTAR!
+
+Execute: python3 test_local.py
+
+Boa sorte! 🚀

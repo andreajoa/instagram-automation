@@ -1,0 +1,102 @@
+╔════════════════════════════════════════════════════════════╗
+║   INSTAGRAM DM BOT - GUIA RAPIDO                          ║
+║   Conta: @plannerpremiumultra                             ║
+╚════════════════════════════════════════════════════════════╝
+
+📧 MENSAGEM QUE SERA ENVIADA:
+─────────────────────────────────────────────────────────────
+Oi! Tudo bem? 😄
+Passei no seu perfil e vi um potencial muito grande ✨
+Eu trabalho com posicionamento e neuromarketing, e notei 2 
+pontos no seu Instagram que podem aumentar seu alcance bem 
+rápido.
+Quer que eu te diga rapidinho? É bem direto 👇🔥
+─────────────────────────────────────────────────────────────
+
+🚀 COMO EXECUTAR:
+
+Opcao 1 - Script Rapido:
+  Terminal: cd ~/Desktop/instagram-automation
+  Terminal: ./quick_start.sh
+
+Opcao 2 - Manual:
+  Terminal: cd ~/Desktop/instagram-automation
+  Terminal: python3 instagram_dm_sender.py
+
+
+📝 PASSO A PASSO:
+
+1. O bot vai fazer login automaticamente
+   Usuario: plannerpremiumultra@gmail.com
+   Senha: (ja configurada)
+
+2. Vai pedir um username para TESTE
+   Digite: seu_perfil_teste (sem @)
+   
+3. Vai enviar a mensagem de teste
+
+4. Vai perguntar se quer executar CAMPANHA COMPLETA
+   Digite: yes (para sim) ou no (para nao)
+
+5. Se sim, vai buscar perfis brasileiros de:
+   - Marketing digital
+   - Empreendedores  
+   - Coaches
+   - Consultores
+   - Negocios
+
+6. Vai perguntar quantas mensagens enviar
+   Recomendado: 20-50 por dia
+
+
+⚙️ CONFIGURACOES DE SEGURANCA:
+
+✅ Maximo 50 mensagens por dia
+✅ Delay de 2-5 minutos entre cada mensagem
+✅ Busca apenas perfis brasileiros
+✅ Prioriza contas business
+
+
+⚠️ AVISOS IMPORTANTES:
+
+❌ Uso de API nao-oficial (risco de ban)
+❌ Nao envie mais de 50 mensagens/dia
+❌ Teste primeiro em conta secundaria
+❌ Instagram pode limitar sua conta
+
+
+🔧 SOLUCAO DE PROBLEMAS:
+
+Erro "Challenge Required":
+  → Instagram detectou atividade suspeita
+  → Faca login manual no app primeiro
+  → Confirme sua identidade
+
+Erro "Login Failed":
+  → Verifique credenciais no arquivo .env
+  → Confirme que a conta existe
+
+Erro "Rate Limited":
+  → Voce enviou muitas mensagens
+  → Aguarde 24 horas
+  → Reduza MESSAGES_PER_DAY no .env
+
+
+📂 ARQUIVOS DO PROJETO:
+
+instagram_dm_sender.py     → Bot principal (USAR ESTE)
+automation.py              → Bot webhook (nao usar por enquanto)
+.env                       → Credenciais (JA CONFIGURADO)
+requirements.txt           → Dependencias Python
+quick_start.sh             → Script de inicio rapido
+
+
+✅ TUDO PRONTO!
+
+Suas credenciais ja estao configuradas.
+Basta executar:
+
+  cd ~/Desktop/instagram-automation
+  python3 instagram_dm_sender.py
+
+Boa sorte! 🚀
